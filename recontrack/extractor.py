@@ -27,15 +27,18 @@ class TrackingCodeExtractor:
         "LinkedIn Insight": re.compile(r"partnerId=(\d{6,})"),
     }
 
-    def __init__(self, url: str):
+    def __init__(self, url: str, session: Optional[requests.Session] = None):
+        """``session`` serves the request (default: a new one). Pass a session
+        that restricts destinations to fetch untrusted URLs safely."""
         self.original_url = url
+        self.session = session if session is not None else requests.Session()
         self.final_url: Optional[str] = None
         self.html: Optional[str] = None
         self.codes: Dict[str, TrackingCode] = {}
 
     def fetch(self):
         try:
-            response = requests.get(self.original_url, timeout=10, headers=headers)
+            response = self.session.get(self.original_url, timeout=10, headers=headers)
             response.raise_for_status()
             self.final_url = response.url
             self.html = response.text
