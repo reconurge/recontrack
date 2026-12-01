@@ -113,6 +113,19 @@ for tracking in results:
 
 ---
 
+### Restricting destinations (untrusted URLs)
+
+`TrackingCodeExtractor` takes an optional `requests.Session` (default: a new one). Pass a session
+that only connects to allowed addresses (for example public ones only, checked at
+connect time) when the URL comes from a user:
+
+```python
+session = make_restricted_session()  # yours
+extractor = TrackingCodeExtractor("https://example.com", session=session)
+```
+
+The request goes through it.
+
 ## Dependencies
 
 * Python 3.6+
